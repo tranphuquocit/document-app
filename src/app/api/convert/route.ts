@@ -78,9 +78,12 @@ export async function POST(request: NextRequest) {
         const PDFParser = (await import("pdf2json")).default;
         const pdfParser = new PDFParser();
         const textContent = await new Promise<string>((resolve, reject) => {
-          pdfParser.on("pdfParser_dataError", (errData: any) =>
-            reject(errData.parserError)
-          );
+          pdfParser.on("pdfParser_dataError", (errData: unknown) => {
+            const error = errData && typeof errData === "object" && "parserError" in errData
+              ? (errData as { parserError: unknown }).parserError
+              : errData;
+            reject(error);
+          });
           pdfParser.on("pdfParser_dataReady", () => {
             resolve(pdfParser.getRawTextContent());
           });
@@ -95,9 +98,12 @@ export async function POST(request: NextRequest) {
         const PDFParser = (await import("pdf2json")).default;
         const pdfParser = new PDFParser();
         const textContent = await new Promise<string>((resolve, reject) => {
-          pdfParser.on("pdfParser_dataError", (errData: any) =>
-            reject(errData.parserError)
-          );
+          pdfParser.on("pdfParser_dataError", (errData: unknown) => {
+            const error = errData && typeof errData === "object" && "parserError" in errData
+              ? (errData as { parserError: unknown }).parserError
+              : errData;
+            reject(error);
+          });
           pdfParser.on("pdfParser_dataReady", () => {
             resolve(pdfParser.getRawTextContent());
           });

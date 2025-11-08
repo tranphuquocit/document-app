@@ -64,8 +64,9 @@ const PdfToHtmlClientPage = () => {
         "conversionHistory",
         JSON.stringify(history.slice(0, 20))
       );
-    } catch (err: any) {
-      setError(err.message || "An unexpected error occurred.");
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "An unexpected error occurred.";
+      setError(errorMessage);
     } finally {
       setIsConverting(false);
     }

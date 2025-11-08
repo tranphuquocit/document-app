@@ -23,7 +23,7 @@ const ConvertOptions: React.FC<ConvertOptionsProps> = ({
           {fromFormat.toUpperCase()}
         </span>
         <span className="material-symbols-outlined text-2xl text-gray-500 dark:text-gray-400">
-          arrow_forward
+        arrow_forward
         </span>
         <span className="px-4 py-2 bg-primary/20 text-primary rounded-md font-semibold">
           {toFormat.toUpperCase()}
